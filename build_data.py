@@ -56,7 +56,7 @@ SIZES = {
 rng = random.Random(SEED)
 
 
-# ----------------------------------------------------------------------------- шаблони
+# Шаблони
 SST2_POS_Q = [
     "Is this review positive?",
     "Did the reviewer like the movie?",
@@ -228,7 +228,7 @@ def gen_score5(task, text, level, up_q, up_scales, down_q, down_scales):
     return score(task, text, q, five, level)
 
 
-# ----------------------------------------------------------------------------- генератори
+# Генератори
 def gen_sst2(row, kind):
     pos = row["label"] == 1
     if kind == "noul":
@@ -320,7 +320,7 @@ def gen_tweet_sentiment_any(row, kind):
     return gen_tweet_sentiment(row, kind)
 
 
-# ----------------------------------------------------------------------------- збірка
+# Збірка
 def take(ds, n, offset=0):
     idx = list(range(len(ds)))
     random.Random(SEED + offset).shuffle(idx)
