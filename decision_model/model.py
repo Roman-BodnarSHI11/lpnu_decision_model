@@ -44,7 +44,7 @@ def option_text(key: str, description: str) -> str:
     return f"{key}: {description}" if description else key
 
 
-# ----------------------------------------------------------------------------- кодування
+# Кодування
 def encode(tokenizer, state: str, question: dict, max_len: int) -> dict:
     """Перетворює (текст, запитання) у token ids + відрізки для усереднення."""
     sp = {k: tokenizer.convert_tokens_to_ids(v) for k, v in SPECIAL_TOKENS.items()}
@@ -104,7 +104,7 @@ def collate(encoded: list[dict], pad_id: int) -> dict:
     return {"input_ids": input_ids, "attention_mask": attention, "pool": pool, "span_mask": span_mask}
 
 
-# ----------------------------------------------------------------------------- модель
+# Модель
 class DecisionModel(nn.Module):
     def __init__(self, encoder_name: str = DEFAULT_ENCODER, max_len: int = 256, _tokenizer=None):
         super().__init__()
@@ -148,7 +148,7 @@ class DecisionModel(nn.Module):
         score_logits = self.score_head(pooled).squeeze(-1).masked_fill(mask, float("-inf"))    # [B, S]
         return noul_logit, choice_logits, score_logits
 
-    # ------------------------------------------------------------------ збереження
+    # Збереження
     def save(self, path: str | Path):
         path = Path(path)
         path.mkdir(parents=True, exist_ok=True)
@@ -173,7 +173,7 @@ class DecisionModel(nn.Module):
             model.score_head.load_state_dict(heads["score_head"])
         return model.to(device or pick_device()).eval()
 
-    # ------------------------------------------------------------------ інференс
+    # Інференс
     @torch.no_grad()
     def predict(self, items: list[tuple[str, dict]], batch_size: int = 32) -> list[dict]:
         """items: [(state, question)] ->
